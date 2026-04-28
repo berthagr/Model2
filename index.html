@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Programming Runner Game</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="game-container">
+        <div class="game-header">
+            <h1>Programming Runner</h1>
+            <div class="game-info">
+                <div class="score">Puntuación: <span id="score">🥇 0 | 💚 0 | Total: 0</span></div>
+                <div class="lives">Vidas: <span id="lives">3</span></div>
+                <div class="level">Tiempo: <span id="level">1:00</span></div>
+            </div>
+        </div>
+        
+        <canvas id="gameCanvas" width="800" height="400"></canvas>
+        
+        <div class="game-controls">
+            <p>Presiona <strong>ESPACIO</strong> para saltar</p>
+            <p>Presiona <strong>FLECHA DERECHA</strong> para correr más rápido ⚡</p>
+            <p><span style="color: #f39c12;">🥇 Recoge lenguajes de programación para puntos dorados</span></p>
+            <p><span style="color: #27ae60;">💚 Salta sobre errores para puntos verdes</span></p>
+            <p><span style="color: #e74c3c;">⚠️ ¡No toques errores en el suelo!</span></p>
+            <p><strong>Tiempo límite: 1 minuto</strong></p>
+        </div>
+        
+        <div class="game-menu" id="gameMenu">
+            <h2>Programming Runner</h2>
+            <p>¡Corre, salta y programa tu camino hacia la victoria!</p>
+            <button id="startButton">Iniciar Juego</button>
+            <button id="instructionsButton">Instrucciones</button>
+            <button id="leaderboardButton">Tabla de Líderes</button>
+        </div>
+        
+        <div class="game-over" id="gameOver" style="display: none;">
+            <h2>Game Over</h2>
+            <p>Puntuación Final: <span id="finalScore">0</span></p>
+            
+            <div id="nameInput" style="display: none; margin: 20px 0;">
+                <p style="color: #e74c3c; font-weight: bold;">🏆 ¡Nuevo récord! Ingresa tu nombre:</p>
+                <input type="text" id="playerNameInput" placeholder="Tu nombre" maxlength="15" 
+                       style="padding: 10px; border: 2px solid #3498db; border-radius: 5px; font-size: 1em; width: 200px; text-align: center;">
+                <div style="margin-top: 10px;">
+                    <button id="submitScore">Guardar Puntuación</button>
+                    <button id="skipScore" style="background: #95a5a6;">Saltar</button>
+                </div>
+            </div>
+            
+            <div id="normalGameOver">
+                <button id="restartButton">Jugar de Nuevo</button>
+                <button id="menuButton">Menú Principal</button>
+            </div>
+        </div>
+        
+        <div class="instructions" id="instructions" style="display: none;">
+            <h2>Instrucciones</h2>
+            <ul>
+                <li>Usa <strong>ESPACIO</strong> para saltar</li>
+                <li>Usa <strong>FLECHA DERECHA</strong> para correr más rápido ⚡</li>
+                <li><strong style="color: #f39c12;">Puntos Dorados:</strong> Recoge lenguajes de programación</li>
+                <li>JavaScript = 10 puntos dorados</li>
+                <li>Python = 15 puntos dorados</li>
+                <li>Java = 20 puntos dorados</li>
+                <li>C++ = 25 puntos dorados</li>
+                <li><strong style="color: #27ae60;">Puntos Verdes:</strong> Salta sobre errores para eliminarlos</li>
+                <li>ERROR = 5 puntos verdes</li>
+                <li>BUG = 8 puntos verdes</li>
+                <li>404 = 6 puntos verdes</li>
+                <li>NULL = 7 puntos verdes</li>
+                <li>CRASH = 10 puntos verdes</li>
+                <li><strong style="color: #e74c3c;">¡CUIDADO!</strong> Si tocas un error en el suelo, pierdes una vida</li>
+                <li><strong>Tiempo límite: 1 minuto para conseguir la máxima puntuación</strong></li>
+                <li><strong>Consejo:</strong> Correr rápido te ayuda a recoger más objetos, pero hace el juego más difícil</li>
+            </ul>
+            <button id="backButton">Volver</button>
+        </div>
+        
+        <div class="leaderboard" id="leaderboard" style="display: none;">
+            <h2>🏆 Tabla de Líderes</h2>
+            <div style="max-height: 400px; overflow-y: auto; margin: 20px 0;">
+                <ul id="leaderboardList" style="list-style: none; padding: 0; margin: 0;">
+                    <!-- Leaderboard entries will be populated by JavaScript -->
+                </ul>
+            </div>
+            <button id="backFromLeaderboard">Volver al Menú</button>
+        </div>
+    </div>
+    
+    <script src="game.js"></script>
+</body>
+</html>
